@@ -1,36 +1,40 @@
-# King Me! — Checkers
+# King Me! Checkers
 
-A local two-player checkers game built in C++ with openFrameworks by Mohamed Rafi Ewais.
+I built this two-player checkers game in C++ using openFrameworks. Both players use the same mouse and take turns on an 8 × 8 board.
 
-## Features
+## Double jump and king promotion
 
-- An 8 × 8 board with mouse-controlled piece selection and movement.
-- Alternating turns, diagonal moves, captures, and consecutive jumps.
-- King promotion and backward movement for kings.
-- Win detection when a player loses all pieces or has no legal moves.
-- Press Space to reset the game.
+| Before | After |
+| :---: | :---: |
+| ![Tan checker ready to jump](screenshots/before.png) | ![Pink king in the upper-right corner](screenshots/after.png) |
 
-## Controls
+The tan checker jumps over two copper pieces in one turn. It lands in the upper-right corner and turns pink to show that it’s now a king.
 
-Click one of your pieces, then click its destination. After a capture, continue jumping with the same piece when another jump is available. The lighter tan pieces move first.
+## How to play
 
-## Rules used
+- Tan moves first. Click a piece, then click its destination.
+- Regular pieces move and capture diagonally forward. Kings can also move and capture backward.
+- The first capture is optional. Once you start a jump sequence, continue with the same piece until no more jumps are available or the piece becomes a king.
+- Press **Space** to restart.
 
-Regular pieces move and capture forward. Kings can move and capture in either diagonal direction. Taking the first available capture is optional; further jumps with the same piece are required once a capture sequence starts. Promotion ends a regular piece’s capture sequence at the far edge.
+## Winning the game
 
-## Requirements and setup
+You win by capturing all opposing pieces or leaving your opponent with no legal moves. Here, the last copper checker is still on the board but cannot move.
 
-This is an openFrameworks application, not a standalone C++ console program. It requires openFrameworks and a compatible C++ development environment. The original project used Xcode on macOS; its exact openFrameworks version was not recorded in the supplied files.
+<img src="screenshots/blocked.png" alt="Game ends with the last copper checker blocked" width="480">
 
-Create a new application using the openFrameworks Project Generator, then replace its generated `src` folder with this repository’s `src` folder. No additional addons are listed in the supplied project. Update the project in the Project Generator so it includes the added Checkers source files. Build and run the generated project using the development environment supported by your openFrameworks installation.
+## Build and run
 
-Official setup documentation: https://openframeworks.cc/setup/
+1. [Set up openFrameworks](https://openframeworks.cc/setup/) for your platform. I used Xcode on macOS.
+2. Create a new application with the openFrameworks Project Generator.
+3. Replace the generated `src` folder with the one in this repository.
+4. Update the project in the Project Generator to include the Checkers files. No extra addons are required.
+5. Open the generated project in your IDE, build it, and run it.
 
 ## Source files
 
-- `Checkers.hpp`: game class, board state, and declarations.
-- `Checkers.cpp`: rendering, movement, captures, promotion, and win detection.
-- `ofApp.h` and `ofApp.cpp`: openFrameworks application callbacks.
-- `main.cpp`: application entry point.
+- [Checkers.cpp](src/Checkers.cpp) and [Checkers.hpp](src/Checkers.hpp): board state, drawing, move validation, captures, promotion, and win detection.
+- [ofApp.cpp](src/ofApp.cpp) and [ofApp.h](src/ofApp.h): openFrameworks callbacks for drawing and input.
+- [main.cpp](src/main.cpp): application entry point.
 
-The source files are preserved from the original submission. This package excludes compiled application files and machine-specific editor state. The game has not been compiled or play-tested as part of this packaging step.
+**Author:** Mohamed Rafi Ewais
